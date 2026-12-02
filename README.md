@@ -27,6 +27,18 @@ The tool accepts a username, not a profile URL. Importing `main` does not start 
 
 Exit codes: `0` for success, `1` for a download/filesystem error, `2` for invalid command-line arguments, and `130` for cancellation.
 
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| `No module named instaloader` | Activate the virtual environment and run `python -m pip install -r requirements.txt` using the same Python interpreter that starts the script. |
+| Argument error, exit code `2` | Pass a username such as `some.username` or `@some.username`. A profile URL is not accepted. Use `python main.py --help` to see the options. |
+| Permission error while saving | Choose a writable destination with `--output-dir`. Quote paths containing spaces, for example `--output-dir "./my pictures"`. |
+| Request timeout | Check your connection and, if needed, increase the per-request timeout with `--timeout 60`. This does not bypass Instagram restrictions. |
+| Instagram rejects a request or requires login | Stop and follow Instagram's access requirements. This tool has no login/session management; repeating requests does not resolve an authentication requirement. |
+
+When reporting a problem, include the command with a sample username, your Python version, and the error message. Remove local usernames, personal paths, and other private information from pasted output.
+
 ## Tests
 
 ```sh
