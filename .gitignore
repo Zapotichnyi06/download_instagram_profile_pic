@@ -1,2 +1,9 @@
 # Project exclude paths
 /.venv/
+# Python and local output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+*.iml
+downloads/
